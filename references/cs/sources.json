@@ -1,0 +1,34 @@
+[
+  {
+    "file": "bora2017_csgm.pdf",
+    "title": "Compressed Sensing using Generative Models",
+    "venue": "ICML 2017",
+    "url": "https://proceedings.mlr.press/v70/bora17a/bora17a.pdf",
+    "bytes": 5071784,
+    "sha256": "3d87168881197ea27bcbc9950392acb43ebf716236fec01d6712b00276340023"
+  },
+  {
+    "file": "dhar2018_sparsegen.pdf",
+    "title": "Modeling Sparse Deviations for Compressed Sensing using Generative Models",
+    "venue": "ICML 2018",
+    "url": "https://proceedings.mlr.press/v80/dhar18a/dhar18a.pdf",
+    "bytes": 8992761,
+    "sha256": "23953c1535ba81937032c3b5be074891c8fa93256053f28cd9366f5ea00511d4"
+  },
+  {
+    "file": "ma_sparse_depth.pdf",
+    "title": "Sparse Depth Sensing for Resource-Constrained Robots",
+    "venue": "arXiv 1703.01398; journal version IJRR 2019",
+    "url": "https://arxiv.org/pdf/1703.01398",
+    "bytes": 8353590,
+    "sha256": "934d684aa786bc15703b98fd1d6b4e401514454dcc56aa9a2a4a31c8f5690426"
+  },
+  {
+    "file": "viola2025_marigold_dc.pdf",
+    "title": "Marigold-DC: Zero-Shot Monocular Depth Completion with Guided Diffusion",
+    "venue": "ICCV 2025",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Viola_Marigold-DC_Zero-Shot_Monocular_Depth_Completion_with_Guided_Diffusion_ICCV_2025_paper.pdf",
+    "bytes": 5963952,
+    "sha256": "57c91e30bb1f279478d7268ab77b343f28d23b809e3867021849050ddd276649"
+  }
+]

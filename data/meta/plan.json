@@ -1,0 +1,147 @@
+{
+  "scenes": [
+    {
+      "dataset": "hypersim",
+      "scene": "ai_001_001",
+      "sequence": "ai_001_001/cam_00",
+      "frames": [
+        "0000",
+        "0001",
+        "0002",
+        "0003",
+        "0004",
+        "0005",
+        "0006",
+        "0007",
+        "0008",
+        "0009",
+        "0010",
+        "0011",
+        "0012",
+        "0013",
+        "0014",
+        "0015",
+        "0016",
+        "0017",
+        "0018",
+        "0019"
+      ],
+      "camera": "cam_00",
+      "variation": null
+    },
+    {
+      "dataset": "hypersim",
+      "scene": "ai_001_002",
+      "sequence": "ai_001_002/cam_00",
+      "frames": [
+        "0000",
+        "0024",
+        "0049",
+        "0073",
+        "0099"
+      ],
+      "camera": "cam_00",
+      "variation": null
+    },
+    {
+      "dataset": "hypersim",
+      "scene": "ai_001_004",
+      "sequence": "ai_001_004/cam_00",
+      "frames": [
+        "0000",
+        "0024",
+        "0049",
+        "0074",
+        "0099"
+      ],
+      "camera": "cam_00",
+      "variation": null
+    },
+    {
+      "dataset": "hypersim",
+      "scene": "ai_002_001",
+      "sequence": "ai_002_001/cam_00",
+      "frames": [
+        "0000",
+        "0024",
+        "0049",
+        "0074",
+        "0099"
+      ],
+      "camera": "cam_00",
+      "variation": null
+    },
+    {
+      "dataset": "hypersim",
+      "scene": "ai_003_001",
+      "sequence": "ai_003_001/cam_01",
+      "frames": [
+        "0000",
+        "0024",
+        "0049",
+        "0074",
+        "0099"
+      ],
+      "camera": "cam_01",
+      "variation": null
+    },
+    {
+      "dataset": "vkitti",
+      "scene": "Scene01",
+      "sequence": "Scene01/15-deg-left/Camera_0",
+      "frames": [
+        "00000",
+        "00001",
+        "00002",
+        "00003",
+        "00004",
+        "00005",
+        "00006",
+        "00007",
+        "00008",
+        "00009",
+        "00010",
+        "00011",
+        "00012",
+        "00013",
+        "00014",
+        "00015",
+        "00016",
+        "00017",
+        "00018",
+        "00019"
+      ],
+      "camera": "Camera_0",
+      "variation": "15-deg-left"
+    },
+    {
+      "dataset": "vkitti",
+      "scene": "Scene02",
+      "sequence": "Scene02/15-deg-left/Camera_0",
+      "frames": [
+        "00000",
+        "00001",
+        "00002",
+        "00003",
+        "00004"
+      ],
+      "camera": "Camera_0",
+      "variation": "15-deg-left"
+    },
+    {
+      "dataset": "vkitti",
+      "scene": "Scene20",
+      "sequence": "Scene20/15-deg-left/Camera_0",
+      "frames": [
+        "00000",
+        "00001",
+        "00002",
+        "00003",
+        "00004"
+      ],
+      "camera": "Camera_0",
+      "variation": "15-deg-left"
+    }
+  ],
+  "selection_notes": "Eight scenes selected before comparison. New indoor frames spaced across available trajectories; new outdoor scenes use first five frames. ai_003_001 cam_00 rejected after visual quality check; cam_01 used instead. Original rejected files were removed during requested cleanup; official download URLs remain in provenance records."
+}

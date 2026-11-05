@@ -1,0 +1,44 @@
+# Local runtime dependencies and Python caches
+/.deps/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Downloaded datasets and generated numeric arrays
+/data/hypersim/
+/data/vkitti/
+/models/mono/
+*.npz
+*.h5
+*.hdf5
+
+# Large pretrained weights; retain source code, licenses and provenance
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+
+# Downloaded papers; retain reading notes, source URLs and hashes
+/references/**/*.pdf
+
+# Reproducible intermediate outputs
+/results/**/cache/
+/results/**/progress.*
+*.part
+*.tmp
+*.log
+
+# Local secrets and editor/OS state
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

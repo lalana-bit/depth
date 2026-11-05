@@ -1,0 +1,22 @@
+# Normalize editable source and documentation.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=crlf
+
+# Preserve exact bytes for experiment records and downloaded vendor sources.
+# Their SHA256 values are used by scripts/audit.py.
+*.csv -text
+*.json -text
+data/** -text
+results/** -text
+models/** -text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pptx binary
+*.npz binary
+*.pth binary

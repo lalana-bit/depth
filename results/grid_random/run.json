@@ -1,0 +1,22 @@
+{
+  "frames": 70,
+  "cases": 210,
+  "evaluations": 420,
+  "counts": [
+    100,
+    500,
+    2000
+  ],
+  "sampling_seed": 42,
+  "model": "Unchanged complete official PriorDA v1.1 ViT-B with same frozen DA V2 Small cache",
+  "sampling": [
+    "Existing exact-N cell-center grid (invalid-cell fill retained)",
+    "Existing uniform random without replacement"
+  ],
+  "evaluation": "Exactly common valid pixels excluding UNION of both measurement masks, at original resolution; scene-equal averages",
+  "sampling_id": "Existing saved point sets, unchanged; same per-case official perturbation seed for grid and random",
+  "random_prediction_source": "results/cs/cache: raw fine output with verified mono+coordinates+measurements hash",
+  "old_cs_frames_sha256": "3be6f929c6c1f2f95009db341154676bbbff2f45971110287eedf885bc0db045",
+  "new_training": false,
+  "seconds": 160.9107573000001
+}

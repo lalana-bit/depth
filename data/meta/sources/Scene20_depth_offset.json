@@ -1,0 +1,5 @@
+{
+  "source": "https://download.europe.naverlabs.com/virtual_kitti_2.0.3/vkitti_2.0.3_depth.tar",
+  "target": "Scene20/15-deg-left/frames/depth/Camera_0/depth_00000.png",
+  "offset": 5143389184
+}

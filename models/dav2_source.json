@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/DepthAnything/Depth-Anything-V2",
+  "revision": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+  "model": "depth-anything/Depth-Anything-V2-Small",
+  "license": "Apache-2.0"
+}

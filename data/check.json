@@ -1,0 +1,20 @@
+{
+  "pairs": 70,
+  "scenes": 8,
+  "scenes_by_dataset": {
+    "hypersim": {
+      "ai_001_001": 20,
+      "ai_001_002": 5,
+      "ai_001_004": 5,
+      "ai_002_001": 5,
+      "ai_003_001": 5
+    },
+    "vkitti": {
+      "Scene01": 20,
+      "Scene02": 5,
+      "Scene20": 5
+    }
+  },
+  "minimum_finite_positive_fraction": 0.9908498128255209,
+  "all_pairs_decoded_and_dimensions_verified": true
+}

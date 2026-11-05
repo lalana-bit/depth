@@ -1,0 +1,36 @@
+{
+  "source_pairs": 70,
+  "generated_files": 840,
+  "points": [
+    100,
+    500,
+    2000
+  ],
+  "strategies": [
+    "grid",
+    "random",
+    "stratified",
+    "edge_guided"
+  ],
+  "seed": 42,
+  "edge_guided_spatial_fraction": 0.7,
+  "all_counts_and_values_verified": true,
+  "scenes_by_dataset": {
+    "hypersim": [
+      "ai_001_001",
+      "ai_001_002",
+      "ai_001_004",
+      "ai_002_001",
+      "ai_003_001"
+    ],
+    "vkitti": [
+      "Scene01",
+      "Scene02",
+      "Scene20"
+    ]
+  },
+  "aggregation": "equal scene weight after averaging frames within each scene",
+  "vkitti_saturation_excluded": true,
+  "total_npz_mib": 12.04,
+  "verified_unchanged_after_reorganization": true
+}

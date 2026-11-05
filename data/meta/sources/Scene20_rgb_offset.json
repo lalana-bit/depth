@@ -1,0 +1,5 @@
+{
+  "source": "https://download.europe.naverlabs.com/virtual_kitti_2.0.3/vkitti_2.0.3_rgb.tar",
+  "target": "Scene20/15-deg-left/frames/rgb/Camera_0/rgb_00000.jpg",
+  "offset": 4920922624
+}

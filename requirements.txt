@@ -1,0 +1,9 @@
+numpy
+Pillow
+scipy
+matplotlib
+h5py
+torch
+opencv-python
+requests
+pylops==2.6.0

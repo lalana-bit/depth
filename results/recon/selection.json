@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "cs_dct": 0.1,
+    "priorda_cs": 0.001
+  },
+  "iterations": 200,
+  "ratios": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "seed": 42,
+  "dev_frames": [
+    {
+      "scene": "ai_002_001",
+      "frame": "0000"
+    },
+    {
+      "scene": "ai_002_001",
+      "frame": "0024"
+    },
+    {
+      "scene": "Scene02",
+      "frame": "00000"
+    },
+    {
+      "scene": "Scene02",
+      "frame": "00001"
+    }
+  ],
+  "selection": "Native-resolution unobserved valid pixels; mean log AbsRel, each dev scene and count equally weighted; no nondev frame used",
+  "candidates": [
+    {
+      "method": "cs_dct",
+      "lambda_ratio": 0.001,
+      "mean_log_absrel": 4.476791510720933
+    },
+    {
+      "method": "cs_dct",
+      "lambda_ratio": 0.01,
+      "mean_log_absrel": 4.040632027910878
+    },
+    {
+      "method": "cs_dct",
+      "lambda_ratio": 0.1,
+      "mean_log_absrel": 3.701309711801709
+    },
+    {
+      "method": "priorda_cs",
+      "lambda_ratio": 0.001,
+      "mean_log_absrel": 1.1558546293553227
+    },
+    {
+      "method": "priorda_cs",
+      "lambda_ratio": 0.01,
+      "mean_log_absrel": 1.2750678211363748
+    },
+    {
+      "method": "priorda_cs",
+      "lambda_ratio": 0.1,
+      "mean_log_absrel": 1.5012889679576737
+    }
+  ]
+}

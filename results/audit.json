@@ -1,0 +1,17 @@
+{
+  "main_evaluations": 1680,
+  "sampling_effect_evaluations": 420,
+  "all_original_1260_scores_unchanged": true,
+  "sampling_files_verified": 840,
+  "input_manifests_verified": 420,
+  "protected_files_unchanged": 1181,
+  "all_method_gallery_scores_verified": 192,
+  "main_comparison_images": 48,
+  "individual_method_images": 16,
+  "grid_random_images": 24,
+  "optional_raw_cache_files": 0,
+  "official_weights_and_source_verified": true,
+  "papers_verified": 4,
+  "local_document_links_verified": true,
+  "new_training": false
+}
