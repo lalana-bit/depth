@@ -104,9 +104,12 @@ class OfficialPriorDA:
 
 
 if __name__=='__main__':
-    from recon_data import rows,load,observation
-    row=rows()[0];depth,valid,rgb=load(row);x,y,v,mask=observation(row,500)
-    with np.load(runtime.ROOT/'models/mono'/row['dataset']/row['scene']/f'{row["frame"]}.npz') as z:mono=z['prediction']
+    import z_data
+    from experiment import STORE,relative
+    from sampling import clustered
+    row=z_data.pairs()[0];depth,valid,rgb=z_data.load(row)
+    with np.load(STORE/'mono'/relative(row)) as z:mono=z['prediction']
+    flat=clustered(mono,valid,20)[0];y,x=np.divmod(flat,depth.shape[1]);v=depth[y,x]
     engine=OfficialPriorDA();predictions,timing=engine.infer(rgb,x,y,v,mono)
     for name,array in predictions.items():print(name,array.shape,float(array.min()),float(array.max()),'sample MAE',float(np.abs(array[y,x]-v).mean()))
     print(timing)

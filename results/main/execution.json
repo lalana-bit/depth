@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "new_random_neural_calls": 2628,
+  "new_actual_sparse_tensor_checks": 2628,
+  "retained_verified_z_cases": 4380,
+  "total_evaluation_cases": 7008,
+  "main": {
+    "complete": true,
+    "frames": 292,
+    "cases": 7008,
+    "new_calls_this_process": 1278,
+    "new_sparse_tensor_checks_this_process": 1278,
+    "retained_cases_this_process": 2130,
+    "seconds_this_process": 1627.7861156,
+    "protocol_sha256": "6f5b7765981cc6d9f92d25f60eb0b49135ed6e871bea8340d187150367f2dacb"
+  },
+  "workers": {
+    "worker_tail": {
+      "complete": true,
+      "frames": 100,
+      "cases": 2400,
+      "new_calls_this_process": 900,
+      "new_sparse_tensor_checks_this_process": 900,
+      "retained_cases_this_process": 1500,
+      "seconds_this_process": 1108.6542913000012,
+      "protocol_sha256": "6f5b7765981cc6d9f92d25f60eb0b49135ed6e871bea8340d187150367f2dacb"
+    },
+    "worker_middle": {
+      "complete": true,
+      "frames": 50,
+      "cases": 1200,
+      "new_calls_this_process": 450,
+      "new_sparse_tensor_checks_this_process": 450,
+      "retained_cases_this_process": 750,
+      "seconds_this_process": 654.7566637999989,
+      "protocol_sha256": "6f5b7765981cc6d9f92d25f60eb0b49135ed6e871bea8340d187150367f2dacb"
+    }
+  },
+  "source_protocol_sha256": "c6d897452f97e9eb7a580521f76f7d58415eabb79a038239ddd5e1e5093bad96"
+}

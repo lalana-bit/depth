@@ -1,0 +1,12 @@
+{
+  "root": "E:\\sth_interesting\\depth_extra\\z_depth",
+  "manifests": {
+    "original": "E:\\sth_interesting\\depth_extra\\z_depth\\original_pairs_z.csv",
+    "extra": "E:\\sth_interesting\\depth_extra\\z_depth\\extra_pairs_z.csv"
+  },
+  "protocol": "optical_axis_z_m_v1",
+  "manifest_sha256": {
+    "original": "216490f87dc882920f8143a04d27349f8bef4459d5ebf50baa0200b31795d395",
+    "extra": "9a2a8973b59669ae9400769fcd6cfbe8034cc72bc95aebce103bf2069042f70f"
+  }
+}

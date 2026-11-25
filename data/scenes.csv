@@ -1,9 +1,0 @@
-﻿dataset,scene,pairs,rgb,depth,preview,depth_definition
-hypersim,ai_001_001,20,hypersim/ai_001_001/rgb/0000.png,hypersim/ai_001_001/depth/0000.h5,hypersim/ai_001_001/preview/0000.png,euclidean_range
-hypersim,ai_001_002,5,hypersim/ai_001_002/rgb/0000.png,hypersim/ai_001_002/depth/0000.h5,hypersim/ai_001_002/preview/0000.png,euclidean_range
-hypersim,ai_001_004,5,hypersim/ai_001_004/rgb/0000.png,hypersim/ai_001_004/depth/0000.h5,hypersim/ai_001_004/preview/0000.png,euclidean_range
-hypersim,ai_002_001,5,hypersim/ai_002_001/rgb/0000.png,hypersim/ai_002_001/depth/0000.h5,hypersim/ai_002_001/preview/0000.png,euclidean_range
-hypersim,ai_003_001,5,hypersim/ai_003_001/rgb/0000.png,hypersim/ai_003_001/depth/0000.h5,hypersim/ai_003_001/preview/0000.png,euclidean_range
-vkitti,Scene01,20,vkitti/Scene01/rgb/00000.jpg,vkitti/Scene01/depth/00000.png,vkitti/Scene01/preview/00000.png,z_depth
-vkitti,Scene02,5,vkitti/Scene02/rgb/00000.jpg,vkitti/Scene02/depth/00000.png,vkitti/Scene02/preview/00000.png,z_depth
-vkitti,Scene20,5,vkitti/Scene20/rgb/00000.jpg,vkitti/Scene20/depth/00000.png,vkitti/Scene20/preview/00000.png,z_depth

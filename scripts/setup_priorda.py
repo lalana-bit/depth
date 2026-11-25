@@ -2,7 +2,7 @@
 import runtime
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import requests,json,hashlib,os
+import requests,json,hashlib
 
 ROOT=runtime.ROOT
 
@@ -42,8 +42,6 @@ def main():
         expected=response.headers.get('Content-Length')
         if expected and temp.stat().st_size!=int(expected):raise IOError('Incomplete model download')
         temp.replace(weights)
-    link=ROOT/'models/depth_anything_v2_vits.pth'
-    if not link.exists():os.link(ROOT/'models/dav2_small.pth',link)
     actual_hash=hashlib.sha256(weights.read_bytes()).hexdigest()
     expected_hash='bf827963b9e39c1bd3f89d8d93a88979e25483c52c19f33ad13d3ec834a47c42'
     if actual_hash!=expected_hash:raise IOError('Checkpoint differs from the verified official LFS object')

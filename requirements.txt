@@ -4,6 +4,7 @@ scipy
 matplotlib
 h5py
 torch
+torchvision
 opencv-python
 requests
-pylops==2.6.0
+huggingface_hub

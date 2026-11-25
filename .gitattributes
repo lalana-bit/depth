@@ -6,7 +6,7 @@
 *.ps1 text eol=crlf
 
 # Preserve exact bytes for experiment records and downloaded vendor sources.
-# Their SHA256 values are used by scripts/audit.py.
+# Their SHA256 values are used by scripts/run.py and scripts/report.py.
 *.csv -text
 *.json -text
 data/** -text

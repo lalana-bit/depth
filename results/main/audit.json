@@ -1,0 +1,22 @@
+{
+  "complete": true,
+  "geometry": "optical_axis_z_metres",
+  "methods": [
+    "random",
+    "stratified",
+    "spatial_cluster",
+    "depth_cluster"
+  ],
+  "fresh_neural_forward": 2628,
+  "retained_verified_z": 4380,
+  "cases": 7008,
+  "frames": 292,
+  "metric_max_absolute_recompute_difference": 0.0,
+  "retained_input_prediction_digest_matches_source": true,
+  "source_protocol_sha256": "c6d897452f97e9eb7a580521f76f7d58415eabb79a038239ddd5e1e5093bad96",
+  "protocol_sha256": "6f5b7765981cc6d9f92d25f60eb0b49135ed6e871bea8340d187150367f2dacb",
+  "all_z_measurements_and_budgets_verified": true,
+  "common_mask_current_four_only": true,
+  "legacy_radial_predictions_reused": false,
+  "compressed_bytes": 15988070185
+}

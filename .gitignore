@@ -11,20 +11,17 @@ __pycache__/
 # Downloaded datasets and generated numeric arrays
 /data/hypersim/
 /data/vkitti/
-/models/mono/
 *.npz
 *.h5
 *.hdf5
 
 # Large pretrained weights; retain source code, licenses and provenance
 *.pth
+*.pth.tar
 *.pt
 *.ckpt
 *.onnx
 *.safetensors
-
-# Downloaded papers; retain reading notes, source URLs and hashes
-/references/**/*.pdf
 
 # Reproducible intermediate outputs
 /results/**/cache/

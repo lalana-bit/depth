@@ -1,0 +1,588 @@
+{
+  "date": "2026-11-17",
+  "scope": "C:\\Users\\lalana\\Desktop\\depth",
+  "reason": "Keep current five samplers and Z-depth full PriorDA only",
+  "targets": [
+    {
+      "path": "deep-adaptive-LiDAR",
+      "files": 56,
+      "logical_bytes": 371092
+    },
+    {
+      "path": "references",
+      "files": 6,
+      "logical_bytes": 28387581
+    },
+    {
+      "path": "models\\dal",
+      "files": 6,
+      "logical_bytes": 360584630
+    },
+    {
+      "path": "models\\mono",
+      "files": 70,
+      "logical_bytes": 146756996
+    },
+    {
+      "path": "models\\mono_run.json",
+      "files": 1,
+      "logical_bytes": 9536
+    },
+    {
+      "path": "models\\depth_anything_v2_vits.pth",
+      "files": 1,
+      "logical_bytes": 99218434
+    },
+    {
+      "path": "COMPARISON.md",
+      "files": 1,
+      "logical_bytes": 15058
+    },
+    {
+      "path": "WEEKLY_REPORT.md",
+      "files": 1,
+      "logical_bytes": 17390
+    },
+    {
+      "path": "data\\check.json",
+      "files": 1,
+      "logical_bytes": 414
+    },
+    {
+      "path": "data\\scenes.jpg",
+      "files": 1,
+      "logical_bytes": 275540
+    },
+    {
+      "path": "data\\scenes.csv",
+      "files": 1,
+      "logical_bytes": 1133
+    },
+    {
+      "path": "results\\adaptive500",
+      "files": 867,
+      "logical_bytes": 79253343
+    },
+    {
+      "path": "results\\budget_weights",
+      "files": 1823,
+      "logical_bytes": 282035376
+    },
+    {
+      "path": "results\\dal500",
+      "files": 97,
+      "logical_bytes": 119351801
+    },
+    {
+      "path": "results\\extra",
+      "files": 50,
+      "logical_bytes": 19667370
+    },
+    {
+      "path": "results\\features500",
+      "files": 1358,
+      "logical_bytes": 299952500
+    },
+    {
+      "path": "results\\grid_random",
+      "files": 55,
+      "logical_bytes": 119159811
+    },
+    {
+      "path": "results\\presentation",
+      "files": 115,
+      "logical_bytes": 26537111
+    },
+    {
+      "path": "results\\ratios500",
+      "files": 991,
+      "logical_bytes": 95814867
+    },
+    {
+      "path": "results\\recon",
+      "files": 105,
+      "logical_bytes": 270847712
+    },
+    {
+      "path": "results\\samples",
+      "files": 840,
+      "logical_bytes": 12626352
+    },
+    {
+      "path": "results\\sampling",
+      "files": 30,
+      "logical_bytes": 9452995
+    },
+    {
+      "path": "results\\sparse_points",
+      "files": 5096,
+      "logical_bytes": 448948234
+    },
+    {
+      "path": "results\\audit.json",
+      "files": 1,
+      "logical_bytes": 546
+    },
+    {
+      "path": "results\\integrity.json",
+      "files": 1,
+      "logical_bytes": 154794
+    },
+    {
+      "path": "scripts\\adaptive_report.py",
+      "files": 1,
+      "logical_bytes": 13217
+    },
+    {
+      "path": "scripts\\adaptive_sampling.py",
+      "files": 1,
+      "logical_bytes": 3484
+    },
+    {
+      "path": "scripts\\audit.py",
+      "files": 1,
+      "logical_bytes": 8155
+    },
+    {
+      "path": "scripts\\budget_report.py",
+      "files": 1,
+      "logical_bytes": 29854
+    },
+    {
+      "path": "scripts\\budget_sampling.py",
+      "files": 1,
+      "logical_bytes": 1802
+    },
+    {
+      "path": "scripts\\check_twenty.py",
+      "files": 1,
+      "logical_bytes": 6273
+    },
+    {
+      "path": "scripts\\compare_adaptive.py",
+      "files": 1,
+      "logical_bytes": 10601
+    },
+    {
+      "path": "scripts\\compare_budget.py",
+      "files": 1,
+      "logical_bytes": 11354
+    },
+    {
+      "path": "scripts\\compare_dal.py",
+      "files": 1,
+      "logical_bytes": 12449
+    },
+    {
+      "path": "scripts\\compare_extra.py",
+      "files": 1,
+      "logical_bytes": 12618
+    },
+    {
+      "path": "scripts\\compare_features.py",
+      "files": 1,
+      "logical_bytes": 9456
+    },
+    {
+      "path": "scripts\\compare_ratios.py",
+      "files": 1,
+      "logical_bytes": 8763
+    },
+    {
+      "path": "scripts\\compare_sampling.py",
+      "files": 1,
+      "logical_bytes": 8115
+    },
+    {
+      "path": "scripts\\compare_sparse.py",
+      "files": 1,
+      "logical_bytes": 10627
+    },
+    {
+      "path": "scripts\\cs_core.py",
+      "files": 1,
+      "logical_bytes": 5195
+    },
+    {
+      "path": "scripts\\dal_adapter.py",
+      "files": 1,
+      "logical_bytes": 8179
+    },
+    {
+      "path": "scripts\\dal_report.py",
+      "files": 1,
+      "logical_bytes": 14981
+    },
+    {
+      "path": "scripts\\download.py",
+      "files": 1,
+      "logical_bytes": 6904
+    },
+    {
+      "path": "scripts\\expand_data.py",
+      "files": 1,
+      "logical_bytes": 14846
+    },
+    {
+      "path": "scripts\\extra_data.py",
+      "files": 1,
+      "logical_bytes": 1282
+    },
+    {
+      "path": "scripts\\extra_quality.py",
+      "files": 1,
+      "logical_bytes": 10262
+    },
+    {
+      "path": "scripts\\extra_report.py",
+      "files": 1,
+      "logical_bytes": 21367
+    },
+    {
+      "path": "scripts\\extra_statistics.py",
+      "files": 1,
+      "logical_bytes": 999
+    },
+    {
+      "path": "scripts\\features_report.py",
+      "files": 1,
+      "logical_bytes": 13704
+    },
+    {
+      "path": "scripts\\feature_sampling.py",
+      "files": 1,
+      "logical_bytes": 6114
+    },
+    {
+      "path": "scripts\\fetch_cs_papers.py",
+      "files": 1,
+      "logical_bytes": 1886
+    },
+    {
+      "path": "scripts\\gallery.py",
+      "files": 1,
+      "logical_bytes": 15826
+    },
+    {
+      "path": "scripts\\plot_metrics.py",
+      "files": 1,
+      "logical_bytes": 2209
+    },
+    {
+      "path": "scripts\\prepare.py",
+      "files": 1,
+      "logical_bytes": 4184
+    },
+    {
+      "path": "scripts\\preview.py",
+      "files": 1,
+      "logical_bytes": 3107
+    },
+    {
+      "path": "scripts\\prior_core.py",
+      "files": 1,
+      "logical_bytes": 3144
+    },
+    {
+      "path": "scripts\\ratio_report.py",
+      "files": 1,
+      "logical_bytes": 16030
+    },
+    {
+      "path": "scripts\\reconstruct.py",
+      "files": 1,
+      "logical_bytes": 12507
+    },
+    {
+      "path": "scripts\\recon_data.py",
+      "files": 1,
+      "logical_bytes": 1874
+    },
+    {
+      "path": "scripts\\recon_utils.py",
+      "files": 1,
+      "logical_bytes": 5115
+    },
+    {
+      "path": "scripts\\sample.py",
+      "files": 1,
+      "logical_bytes": 18309
+    },
+    {
+      "path": "scripts\\sampling_report.py",
+      "files": 1,
+      "logical_bytes": 8107
+    },
+    {
+      "path": "scripts\\setup_dal.py",
+      "files": 1,
+      "logical_bytes": 2677
+    },
+    {
+      "path": "scripts\\sparse_report.py",
+      "files": 1,
+      "logical_bytes": 22762
+    },
+    {
+      "path": "tests\\test_adaptive_sampling.py",
+      "files": 1,
+      "logical_bytes": 1828
+    },
+    {
+      "path": "tests\\test_budget_sampling.py",
+      "files": 1,
+      "logical_bytes": 1287
+    },
+    {
+      "path": "tests\\test_cluster_sampling.py",
+      "files": 1,
+      "logical_bytes": 1202
+    },
+    {
+      "path": "tests\\test_cs.py",
+      "files": 1,
+      "logical_bytes": 3281
+    },
+    {
+      "path": "tests\\test_dal_adapter.py",
+      "files": 1,
+      "logical_bytes": 1431
+    },
+    {
+      "path": "tests\\test_extra_statistics.py",
+      "files": 1,
+      "logical_bytes": 989
+    },
+    {
+      "path": "tests\\test_feature_sampling.py",
+      "files": 1,
+      "logical_bytes": 964
+    },
+    {
+      "path": "tests\\test_prior.py",
+      "files": 1,
+      "logical_bytes": 1961
+    },
+    {
+      "path": "tests\\test_sample.py",
+      "files": 1,
+      "logical_bytes": 3278
+    },
+    {
+      "path": ".deps\\cupy",
+      "files": 2080,
+      "logical_bytes": 134047083
+    },
+    {
+      "path": ".deps\\cupyx",
+      "files": 388,
+      "logical_bytes": 6707608
+    },
+    {
+      "path": ".deps\\cupy_backends",
+      "files": 22,
+      "logical_bytes": 3731256
+    },
+    {
+      "path": ".deps\\cupy_cache",
+      "files": 49,
+      "logical_bytes": 357311
+    },
+    {
+      "path": ".deps\\cupy_cuda12x-13.6.0.dist-info",
+      "files": 8,
+      "logical_bytes": 292749
+    },
+    {
+      "path": ".deps\\fastrlock",
+      "files": 7,
+      "logical_bytes": 57127
+    },
+    {
+      "path": ".deps\\fastrlock-0.8.3.dist-info",
+      "files": 7,
+      "logical_bytes": 10201
+    },
+    {
+      "path": ".deps\\nvidia",
+      "files": 104,
+      "logical_bytes": 4633986
+    },
+    {
+      "path": ".deps\\nvidia_cuda_runtime_cu12-12.6.77.dist-info",
+      "files": 7,
+      "logical_bytes": 72491
+    },
+    {
+      "path": ".deps\\pylops",
+      "files": 266,
+      "logical_bytes": 3117240
+    },
+    {
+      "path": ".deps\\pylops-2.6.0.dist-info",
+      "files": 7,
+      "logical_bytes": 46953
+    },
+    {
+      "path": "scripts\\__pycache__",
+      "files": 36,
+      "logical_bytes": 693990
+    },
+    {
+      "path": "tests\\__pycache__",
+      "files": 9,
+      "logical_bytes": 38456
+    },
+    {
+      "path": "models\\dav2\\depth_anything_v2\\__pycache__",
+      "files": 2,
+      "logical_bytes": 33628
+    },
+    {
+      "path": "models\\dav2\\depth_anything_v2\\dinov2_layers\\__pycache__",
+      "files": 8,
+      "logical_bytes": 33884
+    },
+    {
+      "path": "models\\dav2\\depth_anything_v2\\util\\__pycache__",
+      "files": 2,
+      "logical_bytes": 13790
+    },
+    {
+      "path": "models\\priorda\\prior_depth_anything\\__pycache__",
+      "files": 4,
+      "logical_bytes": 66082
+    },
+    {
+      "path": "models\\priorda\\prior_depth_anything\\depth_anything_v2\\__pycache__",
+      "files": 3,
+      "logical_bytes": 36031
+    },
+    {
+      "path": "models\\priorda\\prior_depth_anything\\depth_anything_v2\\dinov2_layers\\__pycache__",
+      "files": 8,
+      "logical_bytes": 34859
+    },
+    {
+      "path": "models\\priorda\\prior_depth_anything\\depth_anything_v2\\util\\__pycache__",
+      "files": 2,
+      "logical_bytes": 10497
+    }
+  ],
+  "external_old_inference": [
+    {
+      "path": "E:\\sth_interesting\\depth_extra\\results",
+      "files": 6507,
+      "logical_bytes": 16817710191
+    },
+    {
+      "path": "E:\\sth_interesting\\depth_extra\\mono",
+      "files": 232,
+      "logical_bytes": 535134016
+    }
+  ],
+  "final_extra_files_removed": [
+    "scripts/clean_workspace.ps1",
+    "data/extra.json"
+  ],
+  "old_gt_previews_removed": [
+    {
+      "path": "data\\hypersim\\ai_001_001\\preview",
+      "files": 20,
+      "logical_bytes": 3335071
+    },
+    {
+      "path": "data\\hypersim\\ai_001_002\\preview",
+      "files": 5,
+      "logical_bytes": 633540
+    },
+    {
+      "path": "data\\hypersim\\ai_001_004\\preview",
+      "files": 5,
+      "logical_bytes": 710174
+    },
+    {
+      "path": "data\\hypersim\\ai_002_001\\preview",
+      "files": 5,
+      "logical_bytes": 489858
+    },
+    {
+      "path": "data\\hypersim\\ai_003_001\\preview",
+      "files": 5,
+      "logical_bytes": 592057
+    },
+    {
+      "path": "data\\vkitti\\Scene01\\preview",
+      "files": 20,
+      "logical_bytes": 1995795
+    },
+    {
+      "path": "data\\vkitti\\Scene02\\preview",
+      "files": 5,
+      "logical_bytes": 842816
+    },
+    {
+      "path": "data\\vkitti\\Scene20\\preview",
+      "files": 5,
+      "logical_bytes": 484152
+    }
+  ],
+  "final_state": {
+    "complete": true,
+    "python_scripts": 12,
+    "test_files": 3,
+    "unit_tests_passed": 11,
+    "required_checkpoints": [
+      "dav2_small.pth",
+      "prior_depth_anything_vitb_1_1.pth"
+    ],
+    "worktree_logical_bytes_excluding_git": 745232809,
+    "worktree_files_excluding_git": 476,
+    "geometry": "optical_axis_z_metres",
+    "fresh_reconstruction_frames": 302,
+    "evaluation_cases": 8034,
+    "actual_sparse_tensor_checks": 8034,
+    "exact_metric_recompute": true,
+    "raw_source_hashes_verified": 180,
+    "official_priorda_source_hashes_verified": 19,
+    "compressed_readback_datasets": [
+      "hypersim",
+      "tartanair",
+      "vkitti"
+    ],
+    "lossless_storage": {
+      "files": 302,
+      "before_bytes": 22146021704,
+      "after_bytes": 18332244484,
+      "saved_bytes": 3813777220,
+      "seconds": 669.5226432999989,
+      "all_entry_sizes_and_crc_preserved": true,
+      "all_new_archives_decompressed_and_crc_checked": true
+    },
+    "protocol_sha256": "c6d897452f97e9eb7a580521f76f7d58415eabb79a038239ddd5e1e5093bad96"
+  },
+  "current_method_update": {
+    "complete": true,
+    "methods": [
+      "random",
+      "stratified",
+      "spatial_cluster",
+      "depth_cluster"
+    ],
+    "fixed_cluster_alpha": [
+      0,
+      1
+    ],
+    "no_budget_lookup": true,
+    "evaluation_frames": 292,
+    "evaluation_cases": 7008,
+    "new_uniform_random_forwards": 2628,
+    "retained_z_predictions": 4380,
+    "unit_tests_passed": 10,
+    "retained_input_output_digest_verified": true,
+    "metric_recompute_difference": 0,
+    "current_compressed_prediction_bytes": 15988070185,
+    "old_development_records_preserved_due_to_auto_review": true,
+    "protocol_sha256": "6f5b7765981cc6d9f92d25f60eb0b49135ed6e871bea8340d187150367f2dacb"
+  }
+}
