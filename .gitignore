@@ -26,6 +26,7 @@ __pycache__/
 # Reproducible intermediate outputs
 /results/**/cache/
 /results/**/progress.*
+/results/training/
 *.part
 *.tmp
 *.log

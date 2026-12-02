@@ -1,14 +1,20 @@
-"""Run official PriorDA v1.1 coarse/fine code on the shared frozen DAV2 cache.
+"""Run official PriorDA ViT-S coarse/fine code on the shared frozen DAV2 prior.
 
 Only the optional compiled KNN backend is replaced by scipy's exact cKDTree.
 Official fitting, random perturbation, normalization and fine network are kept.
 """
 import runtime
-import sys,types,time
+import sys,types
 import numpy as np
 import torch
 from torch.nn import functional as F
 from scipy.spatial import cKDTree
+
+
+SMALL = runtime.ROOT / 'models/prior_depth_anything_vits.pth'
+SMALL_SHA256 = 'b359539a8c02d9426c48f92f4dd472e81c99e1a87c6030b7ec26427a8263da0b'
+MONO = runtime.ROOT / 'models/dav2_small.pth'
+MONO_SHA256 = '715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378'
 
 
 def exact_knn(x,y,k,batch_x=None,batch_y=None):
@@ -20,7 +26,7 @@ def exact_knn(x,y,k,batch_x=None,batch_y=None):
     for batch in np.unique(by):
         source_index=np.flatnonzero(bx==batch);query_index=np.flatnonzero(by==batch)
         if len(source_index)<k:raise ValueError('Insufficient observations for official KNN')
-        _,index=cKDTree(source[source_index]).query(query[query_index],k=k)
+        _,index=cKDTree(source[source_index]).query(query[query_index],k=k,workers=8)
         neighbors[query_index]=source_index[np.asarray(index).reshape(len(query_index),k)]
     pairs=np.stack([np.repeat(np.arange(len(query)),k),neighbors.ravel()])
     return torch.as_tensor(pairs,dtype=torch.long,device=x.device)
@@ -61,14 +67,14 @@ class OfficialPriorDA:
         # Official source prefers xFormers; use the equivalent built-in PyTorch kernel.
         Attention.forward=sdpa_attention
         self.device=device
-        args=Arguments();args.extra_condition='spmask';args.frozen_model_size='vits';args.conditioned_model_size='vitb'
+        args=Arguments();args.extra_condition='error';args.frozen_model_size='vits';args.conditioned_model_size='vits'
         self.predictor=CachedPrediction()
         self.completion=DepthCompletion.__new__(DepthCompletion);torch.nn.Module.__init__(self.completion)
         self.completion.args=args;self.completion.K=5;self.completion.device=device
         self.completion.depth_model=self.predictor
         self.cached=CachedCompletion()
-        model=build_backbone(depth_size='vitb',encoder_cond_dim=3);model.construct_aux_layers()
-        checkpoint=torch.load(runtime.ROOT/'models/prior_depth_anything_vitb_1_1.pth',map_location='cpu',weights_only=True)
+        model=build_backbone(depth_size='vits',encoder_cond_dim=3);model.construct_aux_layers()
+        checkpoint=torch.load(SMALL,map_location='cpu',weights_only=True)
         state={k.replace('module.',''):v for k,v in checkpoint['model'].items()}
         model.load_state_dict(state,strict=True)
         model.to(device).eval().requires_grad_(False)
@@ -77,39 +83,30 @@ class OfficialPriorDA:
         self.pipeline.model=model;self.pipeline.coarse_only=False
         self.pipeline.eval()
 
-    @torch.inference_mode()
-    def infer(self,rgb,x,y,values,mono,seed=42,capture_conditions=False):
+    @torch.no_grad()
+    def conditions(self, images, sparse, mask, mono, seed):
         torch.manual_seed(seed)
-        images=torch.from_numpy(np.ascontiguousarray(rgb.transpose(2,0,1))[None]).to(self.device)
-        sparse=torch.zeros((1,1,*mono.shape),dtype=torch.float32,device=self.device)
-        mask=torch.zeros_like(sparse,dtype=torch.bool)
-        ix=torch.as_tensor(x,device=self.device);iy=torch.as_tensor(y,device=self.device)
-        sparse[0,0,iy,ix]=torch.as_tensor(values,device=self.device);mask[0,0,iy,ix]=True
-        self.predictor.prediction=torch.as_tensor(mono[None],device=self.device)
-        torch.cuda.synchronize();start=time.perf_counter()
-        self.cached.output=self.completion(images=images,sparse_depths=sparse,sparse_masks=mask,pattern='shared_cache')
-        self.pipeline.coarse_only=True
-        coarse=self.pipeline(images=images,sparse_depths=sparse,sparse_masks=mask)
-        torch.cuda.synchronize();coarse_seconds=time.perf_counter()-start
-        start=time.perf_counter();self.pipeline.coarse_only=False
-        fine=self.pipeline(images=images,sparse_depths=sparse,sparse_masks=mask)
-        torch.cuda.synchronize();fine_seconds=time.perf_counter()-start
-        result=dict(priorda_coarse=coarse[0,0].cpu().numpy(),priorda_full=fine[0,0].cpu().numpy())
-        if capture_conditions:
-            result['_coarse_inverse']=self.cached.output['scaled_preds'][0].cpu().numpy()
-        for name,array in result.items():
-            if not np.isfinite(array).all():raise RuntimeError(f'{name}: nonfinite official prediction')
-        self.cached.output=None;self.predictor.prediction=None
-        return result,dict(coarse_seconds=coarse_seconds,fine_seconds=fine_seconds)
+        self.predictor.prediction = torch.as_tensor(mono[None], device=self.device)
+        try:
+            result = self.completion(images=images, sparse_depths=sparse, sparse_masks=mask, pattern='shared_cache')
+        finally:
+            self.predictor.prediction = None
+        return result
+
+    def predict(self, images, sparse, mask, conditions):
+        return self.predict_batch(images, sparse, mask, conditions)[0, 0]
+
+    def predict_batch(self, images, sparse, mask, conditions):
+        self.cached.output = conditions
+        try:
+            return self.pipeline(images, sparse, mask)
+        finally:
+            self.cached.output = None
 
 
-if __name__=='__main__':
-    import z_data
-    from experiment import STORE,relative
-    from sampling import clustered
-    row=z_data.pairs()[0];depth,valid,rgb=z_data.load(row)
-    with np.load(STORE/'mono'/relative(row)) as z:mono=z['prediction']
-    flat=clustered(mono,valid,20)[0];y,x=np.divmod(flat,depth.shape[1]);v=depth[y,x]
-    engine=OfficialPriorDA();predictions,timing=engine.infer(rgb,x,y,v,mono)
-    for name,array in predictions.items():print(name,array.shape,float(array.min()),float(array.max()),'sample MAE',float(np.abs(array[y,x]-v).mean()))
-    print(timing)
+def load_mono(device='cuda:0'):
+    sys.path.insert(0, str(runtime.ROOT / 'models/dav2'))
+    from depth_anything_v2.dpt import DepthAnythingV2
+    mono = DepthAnythingV2(encoder='vits', features=64, out_channels=[48, 96, 192, 384])
+    mono.load_state_dict(torch.load(MONO, map_location='cpu', weights_only=True))
+    return mono.to(device).eval().requires_grad_(False)

@@ -1,9 +1,0 @@
-{
-  "complete": true,
-  "frames": 10,
-  "cases": 150,
-  "calls_this_run": 150,
-  "tensor_checks_this_run": 150,
-  "seconds_this_run": 155.1994467000004,
-  "protocol_sha256": "c6d897452f97e9eb7a580521f76f7d58415eabb79a038239ddd5e1e5093bad96"
-}

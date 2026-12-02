@@ -5,10 +5,20 @@ import runtime
 import unittest
 import numpy as np
 import torch
+from scipy.spatial import cKDTree
 from priorda_adapter import exact_knn,sdpa_attention
 
 
 class OfficialCompatibilityTests(unittest.TestCase):
+    def test_parallel_knn_keeps_single_thread_tie_order(self):
+        source = np.array([(-2, 0), (-1, -1), (-1, 1), (0, -2), (0, 2),
+                           (1, -1), (1, 1), (2, 0)], dtype=np.float32)
+        queries = np.tile([(0, 0), (0, 1), (1, 0), (-1, 1)], (128, 1)).astype(np.float32)
+        _, expected = cKDTree(source).query(queries, k=5, workers=1)
+        pairs = exact_knn(torch.from_numpy(source), torch.from_numpy(queries), 5).numpy()
+        np.testing.assert_array_equal(pairs[0], np.repeat(np.arange(len(queries)), 5))
+        np.testing.assert_array_equal(pairs[1].reshape(-1, 5), expected)
+
     def test_knn_is_exact_and_respects_batches(self):
         rng=np.random.default_rng(42)
         source=rng.normal(size=(20,2)).astype('float32');query=rng.normal(size=(8,2)).astype('float32')

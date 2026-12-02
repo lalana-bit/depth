@@ -1,4 +1,4 @@
-"""Download the official pretrained PriorDA v1.1 implementation and checkpoint."""
+"""Download the official PriorDA source and ViT-S v1.0 checkpoint."""
 import runtime
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -32,7 +32,7 @@ def main():
             path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
         return name
     with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(download,paths))
-    weights=ROOT/'models/prior_depth_anything_vitb_1_1.pth'
+    weights=ROOT/'models/prior_depth_anything_vits.pth'
     if not weights.exists():
         url='https://huggingface.co/Rain729/Prior-Depth-Anything/resolve/main/'+weights.name+'?download=true'
         response=get(url,True);temp=weights.with_suffix('.part')
@@ -43,15 +43,15 @@ def main():
         if expected and temp.stat().st_size!=int(expected):raise IOError('Incomplete model download')
         temp.replace(weights)
     actual_hash=hashlib.sha256(weights.read_bytes()).hexdigest()
-    expected_hash='bf827963b9e39c1bd3f89d8d93a88979e25483c52c19f33ad13d3ec834a47c42'
+    expected_hash='b359539a8c02d9426c48f92f4dd472e81c99e1a87c6030b7ec26427a8263da0b'
     if actual_hash!=expected_hash:raise IOError('Checkpoint differs from the verified official LFS object')
-    info=dict(repository=f'https://github.com/{repository}',revision=tree['sha'],version='1.1',
-        frozen_model='DAV2 Small (vits), same cached predictor in all prior methods',
-        refinement_model='official pretrained vitb v1.1',checkpoint_sha256=actual_hash,official_lfs_hash_verified=True,
+    info=dict(repository=f'https://github.com/{repository}',revision=tree['sha'],version='1.0',
+        frozen_model='Depth Anything V2 Small', refinement_model='official pretrained ViT-S v1.0',
+        checkpoint_sha256=actual_hash,official_lfs_hash_verified=True,
         source_sha256={p.relative_to(target).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in target.rglob('*.py')},
         compatibility='Exact cKDTree KNN replaces torch_cluster; numerically equivalent PyTorch SDPA replaces explicit attention when xFormers is absent. Official fitting, normalization and pretrained weights are retained; no training.')
-    (ROOT/'models/priorda_source.json').write_text(json.dumps(info,indent=2),encoding='utf-8')
-    print(f'PriorDA v1.1 ready: {weights.stat().st_size/1024**2:.1f} MiB',flush=True)
+    (ROOT/'models/priorda_source.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8',newline='\n')
+    print(f'PriorDA ViT-S v1.0 ready: {weights.stat().st_size/1024**2:.1f} MiB',flush=True)
 
 
 if __name__=='__main__':main()

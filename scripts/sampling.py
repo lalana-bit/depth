@@ -57,18 +57,18 @@ def normalize(prior,eligible):
     return np.clip((prior.astype(np.float64)-lo)/max(float(hi-lo),1e-8),0,1)
 
 
-def clustered(prior,eligible,count,seed=42,depth_weight=1.):
+def clustered(prior,eligible,count,seed=42,depth_weight=1.,pool_size=20000):
     """Existing K-means++, then select a real member closest to each centroid.
 
     The same function with depth_weight=0 is the spatial-only ablation.
     No metric depth values, model errors or RGB textures are inputs.
     """
-    if prior.shape!=eligible.shape or eligible.sum()<count or count<1:
+    if prior.shape!=eligible.shape or eligible.sum()<count or not 1<=count<=pool_size:
         raise ValueError('Need a matching prior and enough eligible pixels')
     if not np.isfinite(prior[eligible]).all():raise ValueError('Nonfinite relative prior')
     rng=np.random.default_rng(seed);h,w=eligible.shape
     available=np.flatnonzero(eligible)
-    pool=np.sort(rng.choice(available,min(20000,len(available)),replace=False))
+    pool=np.sort(rng.choice(available,min(pool_size,len(available)),replace=False))
     yy,xx=np.divmod(pool,w);p=normalize(prior,eligible)
     feature=np.column_stack([xx/max(w-1,1),yy/max(h-1,1),depth_weight*p.flat[pool]])
     best=None
