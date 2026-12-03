@@ -30,7 +30,22 @@
 
 Hypersim 原始 `depth_meters` 是光心到物体的直线距离 $r$。对每个像素，用场景相机矩阵求射线 $q$，取其单位向量沿前向光轴的分量，得到 $Z=r(-q_z)/\lVert q\rVert$。两者都以米为单位。下载程序在原分辨率转换再保存，HDF5 记录光轴深度与单位。[转换过程](docs/depth_geometry_review.md)
 
-## 运行
+## 微调模型与指标
+
+20/50 点混合训练的第 1–5 轮集中在 [results/training/lora_r64_mixed/](results/training/lora_r64_mixed/)。第一轮使用 batch size 1，第二轮中途改为 8，后续沿用 8。
+
+| 路径 | 内容 |
+|---|---|
+| `last.pth` | 主线最新断点，当前为第五轮结束。包含 LoRA 权重、AdamW 状态和训练进度，可接着训练 |
+| `best.pth` | 按 20 点 AbsRel 选出的最佳微调权重，当前来自第二轮（5.940%）。用于推理和评估时加载到同一个 PriorDA 底座 |
+| `epochs/01/` 至 `epochs/05/` | 各轮结束时的 `last.pth`、当时的 `best.pth` 和训练配置。比较每轮最终权重时，读取对应的 `last.pth` 中的 `weights` |
+| [history.csv](results/training/lora_r64_mixed/history.csv) | 第 0–5 轮在 20、50、100 点下的汇总指标。第 0 轮为未微调基线，`loss` 是当轮的平均训练损失 |
+| `val_000.csv` 至 `val_005.csv` | 同一验证集的逐图记录，每个文件含 108 张图在三个点数下的结果。`val_000.csv` 对应未微调基线 |
+| [epochs/01/eval_216/](results/training/lora_r64_mixed/epochs/01/eval_216/) | 在同一批 216 张图上比较未微调基线与混合训练首轮的指标 |
+
+主目录的 `training_setup.json` 记录续训配置。继续在主目录训练时，脚本会更新 `last.pth` 和 `history.csv`，并新增对应轮次的 `val_*.csv`。如果还要单独留存后续某一轮的模型，可在该轮验证完成后，把当时的 `last.pth`、`best.pth` 和 `training_setup.json` 复制到 `epochs/` 下相应编号的目录。
+
+## 运行与续训
 
 在仓库根目录使用现有 CUDA 环境。
 
@@ -41,21 +56,15 @@ Hypersim 原始 `depth_meters` 是光心到物体的直线距离 $r$。对每个
 # 检查完整数据验收状态和场景划分
 & E:/pytorch_CUDA/Scripts/python.exe -B scripts/train_priorda_lora.py --check-data
 
-# 数据验收通过后运行，默认 rank 64
-& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py --epochs 1 --checkpoint-every 100
+# 从头开始独立实验，默认 rank 上限为 64
+& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py --epochs 1 --output results/training/lora_r64_new
 
-# 每批最多 4 张图，一次 AdamW 更新
-& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py --epochs 1 --checkpoint-every 100 --batch-size 4
-
-# 第一轮训练和验证结束后，从 batch 1 的断点接上第二轮
-& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py --epochs 2 --checkpoint-every 100 --batch-size 4 --resume-from results/training/lora_r64/last.pth
-
-# 运行第四轮。再次执行同一命令时，会从第四轮输出目录的最新检查点接着训练
-& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py --epochs 4 --checkpoint-every 100 --batch-size 8 --resume-from results/training/lora_r64_mixed_epoch3_b8/last.pth --output results/training/lora_r64_mixed_epoch4_b8
+# 如需继续第六轮，从合并后的主目录自动读取最新断点
+& E:/pytorch_CUDA/Scripts/python.exe -u -B scripts/train_priorda_lora.py `
+  --epochs 6 --batch-size 8 --checkpoint-every 500 `
+  --output results/training/lora_r64_mixed
 ```
 
-默认结果写到 `results/training/lora_r64/`。比如 `--batch-size 4` 会用 `results/training/lora_r64_b4/`。每张图独立选点和粗对齐，PriorDA 精细重建将相同尺寸的图合批计算，训练损失按图等权平均。
+`--epochs` 是包含已完成轮次在内的总轮数。沿用当前配置时，用相同的 `--output` 即可从最近保存的位置继续。要从某个历史轮次开独立实验，或调整 batch size，使用 `--resume-from` 指向对应目录下的 `last.pth`，并给 `--output` 指定新目录。每张图独立选点和粗对齐，PriorDA 在精细重建时将同尺寸图合批计算，训练损失按图等权平均。
 
-`--epochs` 是包括已完成轮次在内的总轮数。沿用原 batch size 时，直接增加 `--epochs` 即可。换 batch size 时，在已保存的检查点退出原进程，用 `--resume-from` 指定来源目录的 `last.pth`，并指定新的 `--batch-size`。轮内续训会继承模型、AdamW 状态、累计损失和验证历史，从下一张未处理的图开始，结果写入新目录。可用 `--output` 指定单独的目录。
-
-`val_000.csv` 是未微调基线，`val_001.csv` 等为各轮逐图指标，`history.csv` 为各预算汇总。`best.pth` 存放最优适配器，使用同一命令自动从 `last.pth` 续跑。若进程异常退出并残留空目录 `.training.lock`，确认同一输出目录无训练进程后可删除该空目录再续跑。
+若进程异常退出并残留空目录 `.training.lock`，确认同一输出目录无训练进程后可删除该空目录再续跑。
